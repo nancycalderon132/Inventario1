@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Útiles Escolares - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h2>Inventario Escolar</h2>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="userName">Administrador</span>
+                        <small id="userRole">Admin</small>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="productos.html">
+                        <i class="fas fa-boxes"></i> Productos
+                    </a>
+                </li>
+                <li>
+                    <a href="historial.html">
+                        <i class="fas fa-history"></i> Historial
+                    </a>
+                </li>
+                <li class="menu-divider">Reportes</li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-chart-bar"></i> Reportes
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-cog"></i> Configuración
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <p>Versión 1.0.0</p>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p>Panel de control del sistema de inventario</p>
+                </div>
+                <div class="header-right">
+                    <div class="notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="date-display">
+                        <span id="currentDate">Cargando fecha...</span>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content">
+                <!-- Cards de resumen -->
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-boxes"></i> Total Productos</h3>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="totalProducts">0</h2>
+                            <p>Productos en inventario</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="productos.html">Ver detalle <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Bajo Stock</h3>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="lowStockProducts">0</h2>
+                            <p>Productos con stock mínimo</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="productos.html?filter=low-stock">Ver detalle <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sign-in-alt"></i> Entradas</h3>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="totalEntries">0</h2>
+                            <p>Entradas este mes</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="historial.html?type=entrada">Ver detalle <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sign-out-alt"></i> Salidas</h3>
+                        </div>
+                        <div class="card-body">
+                            <h2 id="totalExits">0</h2>
+                            <p>Salidas este mes</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="historial.html?type=salida">Ver detalle <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gráficos y tablas -->
+                <div class="dashboard-content">
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-chart-line"></i> Productos Más Vendidos</h3>
+                            <select id="chartFilter">
+                                <option value="week">Esta semana</option>
+                                <option value="month" selected>Este mes</option>
+                                <option value="year">Este año</option>
+                            </select>
+                        </div>
+                        <div class="section-body">
+                            <div class="chart-container">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-history"></i> Movimientos Recientes</h3>
+                            <a href="historial.html" class="btn btn-sm btn-primary">Ver todo</a>
+                        </div>
+                        <div class="section-body">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Tipo</th>
+                                            <th>Cantidad</th>
+                                            <th>Fecha</th>
+                                            <th>Usuario</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentMovements">
+                                        <!-- Datos cargados dinámicamente -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal de confirmación de cierre de sesión -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas cerrar sesión?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Cancelar</button>
+                <button class="btn btn-primary" id="confirmLogout">Sí, Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "inventario-utiles-escolares",
+  "version": "1.0.0",
+  "description": "Aplicación fullstack para gestión de inventario",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "install-all": "npm install && cd backend && npm install"
+  }
+}
